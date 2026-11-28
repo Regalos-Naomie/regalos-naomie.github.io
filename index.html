@@ -5,43 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Los regalos de Naomie</title>
 <meta name="description" content="Elige una prenda y márcala para que nadie repita el regalo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Los regalos de Naomie 💝">
+<meta property="og:description" content="Elige un regalo y márcalo para que nadie lo repita 🎁">
+<meta property="og:url" content="https://borjarios2-create.github.io/Lista-de-regalos/">
+<meta property="og:image" content="https://borjarios2-create.github.io/Lista-de-regalos/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d23f76">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root {
-  --bg: #f3f1f5; --card: #ffffff; --ink: #1d1a24; --muted: #6b6475; --line: #e2dde8;
-  --accent: #7a2348; --accent-ink: #ffffff; --accent-soft: #f6e6ee;
-  --ok: #1f6b3a; --ok-soft: #e2f2e7; --gone: #9a94a3; --gone-soft: #ecebef;
+  --bg: #fff6f1; --card: #ffffff; --ink: #2a1a24; --muted: #7a6470; --line: #f2dfe5;
+  --accent: #d23f76; --accent-ink: #ffffff; --accent-soft: #fde4ed;
+  --gold: #f2b93b; --gold-soft: #fff0c9;
+  --ok: #1f6b3a; --ok-soft: #e2f2e7; --gone: #a8909c; --gone-soft: #f6ebee;
   --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg: #16131b; --card: #221e29; --ink: #f1edf5; --muted: #a79fb2; --line: #352f3e;
-  --accent: #e07aa6; --accent-ink: #1d0d15; --accent-soft: #3a2230;
-  --ok: #7fd39c; --ok-soft: #1d3326; --gone: #7c7587; --gone-soft: #2a2631; color-scheme: dark } }
+  --bg: #1c1418; --card: #2a1f25; --ink: #f8eef2; --muted: #c2a9b5; --line: #3d2d35;
+  --accent: #f07aa6; --accent-ink: #2a0d18; --accent-soft: #4a2433;
+  --gold: #f2c14e; --gold-soft: #3a3020;
+  --ok: #7fd39c; --ok-soft: #1d3326; --gone: #8c7884; --gone-soft: #33262c; color-scheme: dark } }
 * { box-sizing: border-box }
 html, body { margin: 0 }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45 }
+body { background: radial-gradient(circle at 8% 0%, var(--accent-soft), transparent 380px), radial-gradient(circle at 95% 8%, var(--gold-soft), transparent 340px), var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45 }
 img { max-width: 100% }
 [hidden] { display: none !important }
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: max(28px, env(safe-area-inset-top, 0px)) 56px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.top { display: flex; align-items: center; gap: 4px 18px }
+.hero { flex: none; width: clamp(96px, 22vw, 160px) }
+.hero svg { display: block; width: 100% }
+.hero .eye-wink { opacity: 0 }
 header h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; margin: 0; letter-spacing: -0.02em; text-wrap: balance }
+header h1 span { color: var(--accent) }
 header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
+.countdown { display: inline-block; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: 600 14px var(--body) }
+@media (max-width: 520px) { .countdown { font-size: 12.5px; padding: 4px 10px } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .wave { transform-box: fill-box; transform-origin: 40% 100%; animation: heroWave 1.4s ease-in-out infinite alternate }
+  .hero .eye-open { animation: heroBlinkOpen 5s infinite }
+  .hero .eye-wink { animation: heroBlinkWink 5s infinite }
+  @keyframes heroWave { from { transform: rotate(-12deg) } to { transform: rotate(14deg) } }
+  @keyframes heroBlinkOpen { 0%, 86%, 96%, 100% { opacity: 1 } 88%, 94% { opacity: 0 } }
+  @keyframes heroBlinkWink { 0%, 86%, 96%, 100% { opacity: 0 } 88%, 94% { opacity: 1 } }
+}
+.progress { flex: 1 1 260px; display: grid; gap: 8px }
+.track { height: 12px; border-radius: 999px; background: var(--accent-soft); overflow: hidden }
+.fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .6s ease }
 .me { margin-top: 10px; font-size: 14px; color: var(--muted) }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 22px 0 18px }
 .count { font-family: var(--display); font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums }
 .count b { color: var(--accent) }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto }
 .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
 .chip:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .notice { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; font-size: 14px }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px }
 @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px } .body { padding: 10px } .name { font-size: .95rem } .price { margin-left: 0; width: 100% } .btn { padding: 9px 6px; font-size: 13px } .status { flex-direction: column; align-items: flex-start } }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 4px 14px rgb(210 63 118 / .08); overflow: hidden; display: flex; flex-direction: column; position: relative }
 .card::before { content: ""; position: absolute; top: 10px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); z-index: 1 }
 .photo { aspect-ratio: 2 / 3; width: 100%; object-fit: cover; display: block; background: var(--gone-soft) }
 .pic { position: relative; cursor: pointer }
@@ -63,9 +92,15 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
 .status { border-radius: 10px; padding: 8px 10px; font-size: 13px; background: var(--gone-soft); color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px }
 .status.mine { background: var(--ok-soft); color: var(--ok) }
 .link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer }
-.card.taken .photo { filter: grayscale(1); opacity: .45 }
-.card.taken .name { text-decoration: line-through; color: var(--gone) }
-.stamp { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); border: 2px solid var(--ink); color: var(--ink); background: var(--card); padding: 4px 12px; font: 800 1rem var(--display); letter-spacing: .06em; text-transform: uppercase; border-radius: 6px }
+.card.taken .photo { filter: saturate(.55) brightness(.97) }
+.card.taken .name { color: var(--muted) }
+.ribbon { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; background: rgb(255 246 241 / .35) }
+.ribbon::before, .ribbon::after { content: ""; position: absolute; background: linear-gradient(90deg, #d23f76, #e8608f 50%, #d23f76); box-shadow: 0 0 0 2px rgb(255 255 255 / .35) inset }
+.ribbon::before { top: 0; bottom: 0; left: 50%; width: 16%; transform: translateX(-50%) }
+.ribbon::after { left: 0; right: 0; top: 40%; height: 11%; background: linear-gradient(180deg, #d23f76, #e8608f 50%, #d23f76) }
+.ribbon .bow { position: absolute; top: calc(45.5% - 23%); left: 50%; width: 62%; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .25)) }
+.ribbon .tag { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%) rotate(-4deg); z-index: 1; background: #fff; color: #2a1a24; border-radius: 999px; padding: 5px 12px; font: 800 .95rem var(--display); white-space: nowrap; box-shadow: 0 3px 10px rgb(0 0 0 / .2) }
+.flip { z-index: 2 }
 .empty { color: var(--muted); padding: 30px 0 }
 .dialog { position: fixed; inset: 0; background: rgb(0 0 0 / .45); display: grid; place-items: center; padding: 16px; z-index: 20 }
 .dialog form { background: var(--card); color: var(--ink); border-radius: 16px; padding: 20px; width: min(380px, 100%); display: grid; gap: 12px }
@@ -104,13 +139,22 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
 <body>
 <div class="wrap">
   <header>
-    <h1>Los regalos de Naomie 💝</h1>
+    <div class="top">
+      <div class="hero" id="hero" aria-hidden="true"></div>
+      <div>
+        <h1>Los regalos de <span>Naomie</span> 💝</h1>
+        <div class="countdown" id="countdown" hidden></div>
+      </div>
+    </div>
     <p>Elige una prenda y pulsa «Lo compro yo». Así el resto de la familia verá que ya está cogida y no se repite ningún regalo. Nadie verá quién la compra 🤫</p>
     <p>Todas las tallas ya están comprobadas. Si lo compras en la tienda, enseña la referencia de la prenda.</p>
     <div class="me" id="me" hidden></div>
   </header>
   <div class="bar">
-    <div class="count" id="count">20 prendas en la lista</div>
+    <div class="progress">
+      <div class="count" id="count">20 prendas en la lista</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
   </div>
   <div class="notice" id="notice" hidden></div>
@@ -154,6 +198,8 @@ const ITEMS = [
   ["20","Jersey Alexia marrón","Mango","XS","3700 8289",29.99,"https://qr.mango.com/v1/p/m/3/37008289/17/01/08447692976008/21/17213424776"],
 ].map(([id,name,shop,size,ref,price,url]) => ({id,name,shop,size,ref,price,url}));
 
+// Fecha de los regalos (para la cuenta atrás). Mes: 0 = enero ... 11 = diciembre
+const FECHA = { dia: new Date(2026, 11, 25), nombre: "Navidad", emoji: "🎄" };
 // Prendas sin foto de la tienda: se muestra solo la etiqueta
 const NO_PHOTO = new Set(["07"]);
 const API =((window.LISTA_CONFIG || {}).apiUrl || "").trim();
@@ -203,11 +249,13 @@ function render() {
   const free = ITEMS.filter(i => !claims[i.id]).length;
   const cnt = $("#count"); cnt.textContent = "";
   const taken = ITEMS.length - free;
-  if (taken) cnt.append(`🎉 Ya hay ${taken} ${taken === 1 ? "regalo cogido" : "regalos cogidos"} · `);
-  cnt.append(Object.assign(document.createElement("b"), { textContent: free }), ` de ${ITEMS.length} siguen disponibles`);
-  if (!free) cnt.textContent = "🥳 ¡Todos los regalos están cogidos!";
+  if (!taken) cnt.textContent = "🎁 Aún no hay ningún regalo cogido. ¡Estrena la lista!";
+  else if (!free) cnt.textContent = "🥳 ¡Todos los regalos están cogidos!";
+  else cnt.append("🎁 ", Object.assign(document.createElement("b"), { textContent: taken }), ` de ${ITEMS.length} regalos cogidos · quedan ${free}`);
+  $("#fill").style.width = (taken / ITEMS.length * 100) + "%";
   const g = $("#grid"); g.textContent = "";
-  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]) && (!priceMax || i.price == null || i.price <= priceMax));
+  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]) && (!priceMax || i.price == null || i.price <= priceMax))
+    .sort((a, b) => !!claims[a.id] - !!claims[b.id]);
   if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No queda ninguna prenda disponible con este filtro."; g.append(p); return; }
   for (const it of list) {
     const c = claims[it.id];
@@ -224,7 +272,7 @@ function render() {
       flip.onclick = toggle; img.onclick = toggle; pic.append(img, flip);
     } else pic.append(img);
     show(); card.append(pic);
-    if (c) card.append(Object.assign(document.createElement("div"), { className: "stamp", textContent: "Comprado" }));
+    if (c) { const r = document.createElement("div"); r.className = "ribbon"; r.innerHTML = BOW_SVG + '<span class="tag">¡Cogido! 🎁</span>'; pic.append(r); }
     const body = document.createElement("div"); body.className = "body";
     const meta = document.createElement("div"); meta.className = "meta";
     meta.append(
@@ -366,6 +414,43 @@ const YAY_SVG = `<svg viewBox="0 0 420 460" role="img" aria-label="Niña rubia g
   <path class="spark" d="M395 180 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
 </g>
 </svg>`;
+const BOW_SVG = `<svg class="bow" viewBox="0 0 120 80" aria-hidden="true">
+  <path d="M60 40 C40 5 5 5 10 30 C14 50 40 50 60 40 Z" fill="#d23f76"/>
+  <path d="M60 40 C80 5 115 5 110 30 C106 50 80 50 60 40 Z" fill="#d23f76"/>
+  <path d="M60 40 C46 22 22 18 22 30 C24 40 44 42 60 40 Z M60 40 C74 22 98 18 98 30 C96 40 76 42 60 40 Z" fill="#b02c5f" opacity=".5"/>
+  <path d="M54 44 L40 78 L52 74 L58 46 Z M66 44 L80 78 L68 74 L62 46 Z" fill="#b02c5f"/>
+  <circle cx="60" cy="40" r="11" fill="#f2b93b"/>
+</svg>`;
+function drawHero() {
+  const box = document.getElementById("hero"); if (!box) return;
+  box.innerHTML = YAY_SVG;
+  const svg = box.querySelector("svg");
+  svg.removeAttribute("role"); svg.removeAttribute("aria-label");
+  svg.setAttribute("viewBox", "58 52 340 330");
+  svg.querySelector(".thumb")?.parentNode.remove();
+  svg.querySelectorAll(".spark").forEach(s => s.remove());
+  const NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
+  g.innerHTML = `<path d="M300 400 Q318 345 330 318 L372 324 Q362 360 350 410 Z" fill="#e07aa6"/>
+    <g class="wave">
+      <rect x="318" y="250" width="62" height="70" rx="24" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+      <rect x="320" y="206" width="14" height="58" rx="7" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+      <rect x="336" y="196" width="14" height="66" rx="7" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+      <rect x="352" y="200" width="14" height="62" rx="7" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+      <rect x="367" y="212" width="13" height="52" rx="6.5" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+      <rect x="296" y="262" width="40" height="15" rx="7.5" transform="rotate(-30 316 270)" fill="#ffdcc4" stroke="#e9b996" stroke-width="3"/>
+    </g>`;
+  svg.append(g);
+}
+
+function countdown() {
+  const el = document.getElementById("countdown"); if (!el) return;
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((FECHA.dia - today) / 86400000);
+  if (days < 0) { el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = days === 0 ? `🎉 ¡Hoy es ${FECHA.nombre}!` : days === 1 ? `${FECHA.emoji} ¡Mañana es ${FECHA.nombre}!` : `${FECHA.emoji} Faltan ${days} días para ${FECHA.nombre}`;
+}
+
 let yayTimer;
 function showYay() {
   document.querySelector(".yay")?.remove(); clearTimeout(yayTimer);
@@ -402,7 +487,7 @@ function celebrate() {
   })(start);
 }
 
-chips(); render();
+drawHero(); countdown(); chips(); render();
 if (!API) notice("La lista todavía no está conectada: se puede ver, pero aún no se pueden marcar regalos.");
 else { refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); }); }
 </script>
