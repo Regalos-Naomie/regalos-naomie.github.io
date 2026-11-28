@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lista de regalos</title>
+<title>Los regalos de Naomie</title>
 <meta name="description" content="Elige una prenda y márcala para que nadie repita el regalo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -43,7 +43,9 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
 @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px } .body { padding: 10px } .name { font-size: .95rem } .price { margin-left: 0; width: 100% } .btn { padding: 9px 6px; font-size: 13px } .status { flex-direction: column; align-items: flex-start } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative }
 .card::before { content: ""; position: absolute; top: 10px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); z-index: 1 }
-.photo { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; display: block; background: var(--gone-soft) }
+.photo { aspect-ratio: 2 / 3; width: 100%; object-fit: cover; display: block; background: var(--gone-soft) }
+.pic { position: relative; cursor: pointer }
+.flip { position: absolute; right: 8px; bottom: 8px; border: 0; border-radius: 999px; padding: 5px 10px; font: 600 12px var(--body); background: rgb(255 255 255 / .92); color: #1d1a24; cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / .2) }
 .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 }
 .shop { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600 }
 .name { font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.2; margin: 0 }
@@ -71,6 +73,9 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
 .dialog p { margin: 0; color: var(--muted); font-size: 14px }
 .dialog input { font: 16px var(--body); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100% }
 .row { display: flex; gap: 8px }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font: 600 15px var(--body); z-index: 30; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 6px 24px rgb(0 0 0 / .2) }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 25; width: 100%; height: 100% }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: pop .35s ease-out } @keyframes pop { from { transform: translate(-50%, 20px); opacity: 0 } } }
 @media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s } .card:hover { transform: translateY(-2px) } }
 </style>
 <script src="config.js"></script>
@@ -78,8 +83,9 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
 <body>
 <div class="wrap">
   <header>
-    <h1>Lista de regalos</h1>
-    <p>Elige una prenda y pulsa «Lo compro yo». Así el resto de la familia verá que ya está cogida y no se repite ningún regalo.</p>
+    <h1>Los regalos de Naomie 💝</h1>
+    <p>Elige una prenda y pulsa «Lo compro yo». Así el resto de la familia verá que ya está cogida y no se repite ningún regalo. Nadie verá quién la compra 🤫</p>
+    <p>Todas las tallas ya están comprobadas. Si lo compras en la tienda, enseña la referencia de la prenda.</p>
     <div class="me" id="me" hidden></div>
   </header>
   <div class="bar">
@@ -94,7 +100,7 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
   <form id="dlgForm">
     <h2>¿Quién lo compra?</h2>
     <p id="dlgItem"></p>
-    <label for="nameInput" class="me">Tu nombre (lo verá el resto de la familia)</label>
+    <label for="nameInput" class="me">Tu nombre (solo lo verá quien organiza la lista)</label>
     <input id="nameInput" maxlength="40" autocomplete="given-name" required>
     <div class="row">
       <button type="button" class="btn secondary" id="dlgCancel">Cancelar</button>
@@ -108,7 +114,7 @@ const ITEMS = [
   ["01","Vaqueros azul claro","Stradivarius","36","1441/670/731",27.99,"https://www.stradivarius.com/5st/0144167073136"],
   ["02","Sudadera marrón chocolate","Stradivarius","S","6721/258/401",25.99,"https://www.stradivarius.com/5st/0672125840102"],
   ["03","Sudadera gris jaspeado","Stradivarius","S","6699/320/210",25.99,"https://www.stradivarius.com/5st/0669932021002"],
-  ["04","Sudadera blanca y marrón","Stradivarius","S","6714/266/400",22.99,"https://www.stradivarius.com/5st/0671426640002"],
+  ["04","Sudadera a rayas blanca y marrón","Stradivarius","S","6714/266/400",22.99,"https://www.stradivarius.com/5st/0671426640002"],
   ["05","Jersey de punto gris claro","Stradivarius","XS","5016/411/210",25.99,"https://www.stradivarius.com/5st/0501641121001"],
   ["06","Jersey a rayas verde oliva y lima","Stradivarius","XS","5011/436/540",25.99,"https://www.stradivarius.com/5st/0501143654001"],
   ["07","Vaqueros azul medio","Pull&Bear","36","7660/335/427",35.99,"https://www.pullandbear.com/qr/0766033542736"],
@@ -118,16 +124,18 @@ const ITEMS = [
   ["11","Sudadera capucha bordada marrón","Pull&Bear","S","7558/381/700",27.99,"https://www.pullandbear.com/qr/0755838170002"],
   ["12","Jersey punto soft amarillo claro","Zara","XS","2142/191/306",29.95,"https://www.zara.com/qr/0214219130601?gtin=8447740477273&gmn=844523410-53WSHPM"],
   ["13","Vaqueros azul claro","Zara","34","4365/252/400",39.95,"https://www.zara.com/qr/0436525240034?gtin=8447741777563&gmn=84452341-56MKDWL"],
-  ["14","Prenda de punto a rayas crudo y gris","Zara","S","4174/726/104",15.95,"https://www.zara.com/qr/0417472610402?gtin=8447742035457&gmn=844523411-52PZTQ9"],
+  ["14","Camiseta a rayas crudo y gris","Zara","S","4174/726/104",15.95,"https://www.zara.com/qr/0417472610402?gtin=8447742035457&gmn=844523411-52PZTQ9"],
   ["15","Camiseta oversize blanca con texto","Zara","S","6050/108/250",19.95,"https://www.zara.com/qr/0605010825002?gtin=8447741283927&gmn=844523411-55XKVQV"],
   ["16","Vaqueros gris lavado","Zara","36","8228/226/802",27.95,"https://www.zara.com/qr/0822822680236"],
   ["17","Jersey Edwina burdeos","Mango","S","3705 7134",27.99,"https://qr.mango.com/v1/p/m/3/37057134/78/01/08447692929271/21/17246979425"],
   ["18","Jersey Bristol mostaza","Mango","XS-S","3701 8287",27.99,"https://qr.mango.com/v1/p/m/3/37018287/16/01/08447692919722/21/17515414540"],
-  ["19","Jersey Fox a rayas burdeos","Mango","XS","3701 2531",null,"https://qr.mango.com/v1/p/m/3/37012531/85/01/08447692189811/21/17246982399"],
+  ["19","Jersey Fox a rayas burdeos","Mango","XS","3701 2531",26.99,"https://qr.mango.com/v1/p/m/3/37012531/85/01/08447692189811/21/17246982399"],
   ["20","Jersey Alexia marrón","Mango","XS","3700 8289",29.99,"https://qr.mango.com/v1/p/m/3/37008289/17/01/08447692976008/21/17213424776"],
 ].map(([id,name,shop,size,ref,price,url]) => ({id,name,shop,size,ref,price,url}));
 
-const API = ((window.LISTA_CONFIG || {}).apiUrl || "").trim();
+// Prendas sin foto de la tienda: se muestra solo la etiqueta
+const NO_PHOTO = new Set(["07"]);
+const API =((window.LISTA_CONFIG || {}).apiUrl || "").trim();
 const ADMIN = new URLSearchParams(location.search).get("admin") || "";
 const $ = s => document.querySelector(s);
 const store = {
@@ -140,8 +148,9 @@ let myName = store.get("regalos.name") || "";
 let mine = new Set(JSON.parse(store.get("regalos.mine") || "[]"));
 const saveMine = () => store.set("regalos.mine", JSON.stringify([...mine]));
 
-let claims = {}, loaded = false, busy = new Set(), filter = "Todas", onlyFree = false, pending = null;
+let claims = {}, loaded = false, busy = new Set(), filter = "Todas", onlyFree = false, priceMax = 0, pending = null;
 const eur = n => n == null ? "Ver precio en la web" : n.toLocaleString("es-ES", { minimumFractionDigits: 2 }) + " €";
+const emoji = n => /vaquero/i.test(n) ? "👖" : /jersey|punto/i.test(n) ? "🧶" : /sudadera/i.test(n) ? "🧸" : "👕";
 function notice(t) { const n = $("#notice"); n.hidden = !t; n.textContent = t || ""; }
 
 const shops = ["Todas", ...new Set(ITEMS.map(i => i.shop))];
@@ -151,6 +160,11 @@ function chips() {
     const b = document.createElement("button"); b.className = "chip"; b.textContent = s;
     b.setAttribute("aria-pressed", String(filter === s)); b.onclick = () => { filter = s; chips(); render(); };
     c.append(b);
+  }
+  for (const [label, max] of [["Hasta 25 €", 25], ["Hasta 30 €", 30]]) {
+    const p = document.createElement("button"); p.className = "chip"; p.textContent = label;
+    p.setAttribute("aria-pressed", String(priceMax === max)); p.onclick = () => { priceMax = priceMax === max ? 0 : max; chips(); render(); };
+    c.append(p);
   }
   const f = document.createElement("button"); f.className = "chip"; f.textContent = "Solo disponibles";
   f.setAttribute("aria-pressed", String(onlyFree)); f.onclick = () => { onlyFree = !onlyFree; chips(); render(); };
@@ -167,15 +181,28 @@ function render() {
   }
   const free = ITEMS.filter(i => !claims[i.id]).length;
   const cnt = $("#count"); cnt.textContent = "";
-  cnt.append(Object.assign(document.createElement("b"), { textContent: free }), ` de ${ITEMS.length} prendas siguen disponibles`);
+  const taken = ITEMS.length - free;
+  if (taken) cnt.append(`🎉 Ya hay ${taken} ${taken === 1 ? "regalo cogido" : "regalos cogidos"} · `);
+  cnt.append(Object.assign(document.createElement("b"), { textContent: free }), ` de ${ITEMS.length} siguen disponibles`);
+  if (!free) cnt.textContent = "🥳 ¡Todos los regalos están cogidos!";
   const g = $("#grid"); g.textContent = "";
-  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]));
+  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]) && (!priceMax || i.price == null || i.price <= priceMax));
   if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No queda ninguna prenda disponible con este filtro."; g.append(p); return; }
   for (const it of list) {
     const c = claims[it.id];
     const card = document.createElement("article"); card.className = "card" + (c ? " taken" : "");
-    const img = document.createElement("img"); img.className = "photo"; img.src = `fotos/${it.id}.jpg`; img.alt = `Etiqueta de ${it.name}`; img.loading = "lazy";
-    card.append(img);
+    const pics = NO_PHOTO.has(it.id) ? [[`fotos/${it.id}-etiqueta.jpg`, `Etiqueta de ${it.name}`]]
+      : [[`fotos/${it.id}.jpg`, it.name], [`fotos/${it.id}-etiqueta.jpg`, `Etiqueta de ${it.name}`]];
+    const pic = document.createElement("div"); pic.className = "pic";
+    const img = document.createElement("img"); img.className = "photo"; img.loading = "lazy";
+    let side = 0; const show = () => { [img.src, img.alt] = pics[side]; if (flip) flip.textContent = side ? "👗 Ver prenda" : "🏷️ Ver etiqueta"; };
+    let flip = null;
+    if (pics.length > 1) {
+      flip = document.createElement("button"); flip.type = "button"; flip.className = "flip";
+      const toggle = e => { e.stopPropagation(); side = 1 - side; show(); };
+      flip.onclick = toggle; img.onclick = toggle; pic.append(img, flip);
+    } else pic.append(img);
+    show(); card.append(pic);
     if (c) card.append(Object.assign(document.createElement("div"), { className: "stamp", textContent: "Comprado" }));
     const body = document.createElement("div"); body.className = "body";
     const meta = document.createElement("div"); meta.className = "meta";
@@ -190,7 +217,7 @@ function render() {
     if (c) {
       const isMine = mine.has(it.id);
       const st = document.createElement("div"); st.className = "status" + (isMine ? " mine" : "");
-      st.append(Object.assign(document.createElement("span"), { textContent: isMine ? "Lo compras tú" : "Lo compra " + (c.name || "otra persona") }));
+      st.append(Object.assign(document.createElement("span"), { textContent: isMine ? "Lo compras tú 🎁" : ADMIN ? "Lo compra " + (c.name || "otra persona") : "Ya está cogido 🎁" }));
       if (isMine || ADMIN) {
         const u = document.createElement("button"); u.className = "link"; u.textContent = "Deshacer";
         u.disabled = busy.has(it.id); u.onclick = () => send("release", it.id); st.append(u);
@@ -203,7 +230,7 @@ function render() {
     }
     body.append(
       Object.assign(document.createElement("div"), { className: "shop", textContent: it.shop }),
-      Object.assign(document.createElement("h2"), { className: "name", textContent: it.name }),
+      Object.assign(document.createElement("h2"), { className: "name", textContent: emoji(it.name) + " " + it.name }),
       meta, shopRow, act);
     card.append(body); g.append(card);
   }
@@ -249,7 +276,7 @@ async function send(action, id) {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action, id, name: myName, token, admin: ADMIN }) });
     const d = await r.json();
-    if (d.ok && action === "claim") mine.add(id);
+    if (d.ok && action === "claim") { mine.add(id); celebrate(); }
     if (d.ok && action === "release") mine.delete(id);
     applyClaims(d.claims);
     if (!d.ok && d.error === "taken") notice("Otra persona acaba de coger esta prenda. Elige otra.");
@@ -258,6 +285,41 @@ async function send(action, id) {
   } catch {
     notice("No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo.");
   } finally { busy.delete(id); render(); }
+}
+
+const CHEERS = [
+  "¡Genial! A Naomie le va a encantar 🥳",
+  "¡Regalo cogido! Eres un sol ☀️",
+  "¡Bien elegido! 💝",
+  "¡Hecho! Naomie va a flipar 🤩",
+  "¡Toma ya! Un regalo menos 🎉",
+  "¡Qué buen gusto tienes! ✨",
+];
+let toastTimer;
+function celebrate() {
+  document.querySelector(".toast")?.remove(); clearTimeout(toastTimer);
+  const t = Object.assign(document.createElement("div"), { className: "toast", textContent: CHEERS[Math.floor(Math.random() * CHEERS.length)] });
+  t.setAttribute("role", "status"); document.body.append(t);
+  toastTimer = setTimeout(() => t.remove(), 3500);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.getElementById("confetti")?.remove();
+  const cv = Object.assign(document.createElement("canvas"), { id: "confetti" }); document.body.append(cv);
+  const dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  const colors = ["#e07aa6", "#7a2348", "#f4c542", "#7fd39c", "#6fb7f0", "#b48cf2"];
+  const bits = Array.from({ length: 140 }, () => ({
+    x: W / 2 + (Math.random() - .5) * 80, y: H * .6, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 6,
+    r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)] }));
+  const start = performance.now();
+  (function frame(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of bits) {
+      b.vy += .45; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+    }
+    if (now - start < 2500) requestAnimationFrame(frame); else cv.remove();
+  })(start);
 }
 
 chips(); render();
