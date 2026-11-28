@@ -215,7 +215,8 @@ const eur = n => n == null ? "Ver precio en la web" : n.toLocaleString("es-ES", 
 const emoji = n => /vaquero/i.test(n) ? "👖" : /jersey|punto/i.test(n) ? "🧶" : /sudadera/i.test(n) ? "🧸" : "👕";
 function notice(t) { const n = $("#notice"); n.hidden = !t; n.textContent = t || ""; }
 
-const shops = ["Todas", ...new Set(ITEMS.map(i => i.shop))];
+const cat = n => /vaquero|pantal/i.test(n) ? "👖 Pantalones" : /camiseta/i.test(n) ? "👕 Camisetas" : "🧶 Jerséis y sudaderas";
+const shops = ["Todas", "👖 Pantalones", "👕 Camisetas", "🧶 Jerséis y sudaderas"];
 function chips() {
   const c = $("#chips"); c.textContent = "";
   for (const s of shops) {
@@ -249,7 +250,7 @@ function render() {
   else cnt.append("🎁 ", Object.assign(document.createElement("b"), { textContent: taken }), ` de ${ITEMS.length} regalos cogidos · quedan ${free}`);
   $("#fill").style.width = (taken / ITEMS.length * 100) + "%";
   const g = $("#grid"); g.textContent = "";
-  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]) && (!priceMax || i.price == null || i.price <= priceMax))
+  const list = ITEMS.filter(i => (filter === "Todas" || cat(i.name) === filter) && (!onlyFree || !claims[i.id]) && (!priceMax || i.price == null || i.price <= priceMax))
     .sort((a, b) => !!claims[a.id] - !!claims[b.id]);
   if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No queda ninguna prenda disponible con este filtro."; g.append(p); return; }
   for (const it of list) {
