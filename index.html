@@ -46,8 +46,6 @@ img { max-width: 100% }
 header h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; margin: 0; letter-spacing: -0.02em; text-wrap: balance }
 header h1 span { color: var(--accent) }
 header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
-.countdown { display: inline-block; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: 600 14px var(--body) }
-@media (max-width: 520px) { .countdown { font-size: 12.5px; padding: 4px 10px } }
 @media (prefers-reduced-motion: no-preference) {
   .hero .wave { transform-box: fill-box; transform-origin: 40% 100%; animation: heroWave 1.4s ease-in-out infinite alternate }
   .hero .eye-open { animation: heroBlinkOpen 5s infinite }
@@ -143,7 +141,6 @@ header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
       <div class="hero" id="hero" aria-hidden="true"></div>
       <div>
         <h1>Los regalos de <span>Naomie</span> 💝</h1>
-        <div class="countdown" id="countdown" hidden></div>
       </div>
     </div>
     <p>Elige una prenda y pulsa «Lo compro yo». Así el resto de la familia verá que ya está cogida y no se repite ningún regalo. Nadie verá quién la compra 🤫</p>
@@ -198,8 +195,6 @@ const ITEMS = [
   ["20","Jersey Alexia marrón","Mango","XS","3700 8289",29.99,"https://qr.mango.com/v1/p/m/3/37008289/17/01/08447692976008/21/17213424776"],
 ].map(([id,name,shop,size,ref,price,url]) => ({id,name,shop,size,ref,price,url}));
 
-// Fecha de los regalos (para la cuenta atrás). Mes: 0 = enero ... 11 = diciembre
-const FECHA = { dia: new Date(2026, 11, 25), nombre: "Navidad", emoji: "🎄" };
 // Prendas sin foto de la tienda: se muestra solo la etiqueta
 const NO_PHOTO = new Set(["07"]);
 const API =((window.LISTA_CONFIG || {}).apiUrl || "").trim();
@@ -445,14 +440,6 @@ function drawHero() {
   svg.append(g);
 }
 
-function countdown() {
-  const el = document.getElementById("countdown"); if (!el) return;
-  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((FECHA.dia - today) / 86400000);
-  if (days < 0) { el.hidden = true; return; }
-  el.hidden = false;
-  el.textContent = days === 0 ? `🎉 ¡Hoy es ${FECHA.nombre}!` : days === 1 ? `${FECHA.emoji} ¡Mañana es ${FECHA.nombre}!` : `${FECHA.emoji} Faltan ${days} días para ${FECHA.nombre}`;
-}
 
 let yayTimer;
 function showYay() {
@@ -490,7 +477,7 @@ function celebrate() {
   })(start);
 }
 
-drawHero(); countdown(); chips(); render();
+drawHero(); chips(); render();
 if (!API) notice("La lista todavía no está conectada: se puede ver, pero aún no se pueden marcar regalos.");
 else { refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); }); }
 </script>
