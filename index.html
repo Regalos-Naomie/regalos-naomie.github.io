@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de regalos</title>
+<meta name="description" content="Elige una prenda y márcala para que nadie repita el regalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f3f1f5; --card: #ffffff; --ink: #1d1a24; --muted: #6b6475; --line: #e2dde8;
+  --accent: #7a2348; --accent-ink: #ffffff; --accent-soft: #f6e6ee;
+  --ok: #1f6b3a; --ok-soft: #e2f2e7; --gone: #9a94a3; --gone-soft: #ecebef;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #16131b; --card: #221e29; --ink: #f1edf5; --muted: #a79fb2; --line: #352f3e;
+  --accent: #e07aa6; --accent-ink: #1d0d15; --accent-soft: #3a2230;
+  --ok: #7fd39c; --ok-soft: #1d3326; --gone: #7c7587; --gone-soft: #2a2631; color-scheme: dark } }
+* { box-sizing: border-box }
+html, body { margin: 0 }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45 }
+img { max-width: 100% }
+[hidden] { display: none !important }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: max(28px, env(safe-area-inset-top, 0px)) 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; margin: 0; letter-spacing: -0.02em; text-wrap: balance }
+header p { color: var(--muted); max-width: 60ch; margin: 10px 0 0 }
+.me { margin-top: 10px; font-size: 14px; color: var(--muted) }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 22px 0 18px }
+.count { font-family: var(--display); font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums }
+.count b { color: var(--accent) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto }
+.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.chip:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.notice { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; font-size: 14px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px }
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px } .body { padding: 10px } .name { font-size: .95rem } .price { margin-left: 0; width: 100% } .btn { padding: 9px 6px; font-size: 13px } .status { flex-direction: column; align-items: flex-start } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative }
+.card::before { content: ""; position: absolute; top: 10px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); z-index: 1 }
+.photo { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; display: block; background: var(--gone-soft) }
+.body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 }
+.shop { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600 }
+.name { font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.2; margin: 0 }
+.meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums }
+.size { border: 1.5px solid var(--ink); border-radius: 4px; padding: 0 6px; font: 600 13px var(--mono) }
+.ref { font: 500 12px var(--mono); color: var(--muted) }
+.price { margin-left: auto; font-weight: 600 }
+.shoprow { font-size: 13px }
+.shoprow a { color: var(--accent); font-weight: 600; text-decoration: none }
+.shoprow a:hover { text-decoration: underline }
+.action { margin-top: auto; padding-top: 8px }
+.btn { width: 100%; border: 0; border-radius: 10px; padding: 10px; font: 600 14px var(--body); cursor: pointer; background: var(--accent); color: var(--accent-ink) }
+.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line) }
+.btn:disabled { opacity: .5; cursor: default }
+.status { border-radius: 10px; padding: 8px 10px; font-size: 13px; background: var(--gone-soft); color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.status.mine { background: var(--ok-soft); color: var(--ok) }
+.link { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer }
+.card.taken .photo { filter: grayscale(1); opacity: .45 }
+.card.taken .name { text-decoration: line-through; color: var(--gone) }
+.stamp { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); border: 2px solid var(--ink); color: var(--ink); background: var(--card); padding: 4px 12px; font: 800 1rem var(--display); letter-spacing: .06em; text-transform: uppercase; border-radius: 6px }
+.empty { color: var(--muted); padding: 30px 0 }
+.dialog { position: fixed; inset: 0; background: rgb(0 0 0 / .45); display: grid; place-items: center; padding: 16px; z-index: 20 }
+.dialog form { background: var(--card); color: var(--ink); border-radius: 16px; padding: 20px; width: min(380px, 100%); display: grid; gap: 12px }
+.dialog h2 { font-family: var(--display); margin: 0; font-size: 1.3rem }
+.dialog p { margin: 0; color: var(--muted); font-size: 14px }
+.dialog input { font: 16px var(--body); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100% }
+.row { display: flex; gap: 8px }
+@media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s } .card:hover { transform: translateY(-2px) } }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lista de regalos</h1>
+    <p>Elige una prenda y pulsa «Lo compro yo». Así el resto de la familia verá que ya está cogida y no se repite ningún regalo.</p>
+    <div class="me" id="me" hidden></div>
+  </header>
+  <div class="bar">
+    <div class="count" id="count">20 prendas en la lista</div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="dialog" id="dlg" hidden>
+  <form id="dlgForm">
+    <h2>¿Quién lo compra?</h2>
+    <p id="dlgItem"></p>
+    <label for="nameInput" class="me">Tu nombre (lo verá el resto de la familia)</label>
+    <input id="nameInput" maxlength="40" autocomplete="given-name" required>
+    <div class="row">
+      <button type="button" class="btn secondary" id="dlgCancel">Cancelar</button>
+      <button type="submit" class="btn">Lo compro yo</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const ITEMS = [
+  ["01","Vaqueros azul claro","Stradivarius","36","1441/670/731",27.99,"https://www.stradivarius.com/5st/0144167073136"],
+  ["02","Sudadera marrón chocolate","Stradivarius","S","6721/258/401",25.99,"https://www.stradivarius.com/5st/0672125840102"],
+  ["03","Sudadera gris jaspeado","Stradivarius","S","6699/320/210",25.99,"https://www.stradivarius.com/5st/0669932021002"],
+  ["04","Sudadera blanca y marrón","Stradivarius","S","6714/266/400",22.99,"https://www.stradivarius.com/5st/0671426640002"],
+  ["05","Jersey de punto gris claro","Stradivarius","XS","5016/411/210",25.99,"https://www.stradivarius.com/5st/0501641121001"],
+  ["06","Jersey a rayas verde oliva y lima","Stradivarius","XS","5011/436/540",25.99,"https://www.stradivarius.com/5st/0501143654001"],
+  ["07","Vaqueros azul medio","Pull&Bear","36","7660/335/427",35.99,"https://www.pullandbear.com/qr/0766033542736"],
+  ["08","Vaqueros barrel azul oscuro","Pull&Bear","36","7660/339/407",35.99,"https://www.pullandbear.com/qr/0766033940736"],
+  ["09","Sudadera crudo con letras rojas","Pull&Bear","S","7558/384/805",29.99,"https://www.pullandbear.com/qr/0755838480502"],
+  ["10","Sudadera crudo con estampado rosa","Pull&Bear","S","7558/389/805",25.99,"https://www.pullandbear.com/qr/0755838980502"],
+  ["11","Sudadera capucha bordada marrón","Pull&Bear","S","7558/381/700",27.99,"https://www.pullandbear.com/qr/0755838170002"],
+  ["12","Jersey punto soft amarillo claro","Zara","XS","2142/191/306",29.95,"https://www.zara.com/qr/0214219130601?gtin=8447740477273&gmn=844523410-53WSHPM"],
+  ["13","Vaqueros azul claro","Zara","34","4365/252/400",39.95,"https://www.zara.com/qr/0436525240034?gtin=8447741777563&gmn=84452341-56MKDWL"],
+  ["14","Prenda de punto a rayas crudo y gris","Zara","S","4174/726/104",15.95,"https://www.zara.com/qr/0417472610402?gtin=8447742035457&gmn=844523411-52PZTQ9"],
+  ["15","Camiseta oversize blanca con texto","Zara","S","6050/108/250",19.95,"https://www.zara.com/qr/0605010825002?gtin=8447741283927&gmn=844523411-55XKVQV"],
+  ["16","Vaqueros gris lavado","Zara","36","8228/226/802",27.95,"https://www.zara.com/qr/0822822680236"],
+  ["17","Jersey Edwina burdeos","Mango","S","3705 7134",27.99,"https://qr.mango.com/v1/p/m/3/37057134/78/01/08447692929271/21/17246979425"],
+  ["18","Jersey Bristol mostaza","Mango","XS-S","3701 8287",27.99,"https://qr.mango.com/v1/p/m/3/37018287/16/01/08447692919722/21/17515414540"],
+  ["19","Jersey Fox a rayas burdeos","Mango","XS","3701 2531",null,"https://qr.mango.com/v1/p/m/3/37012531/85/01/08447692189811/21/17246982399"],
+  ["20","Jersey Alexia marrón","Mango","XS","3700 8289",29.99,"https://qr.mango.com/v1/p/m/3/37008289/17/01/08447692976008/21/17213424776"],
+].map(([id,name,shop,size,ref,price,url]) => ({id,name,shop,size,ref,price,url}));
+
+const API = ((window.LISTA_CONFIG || {}).apiUrl || "").trim();
+const ADMIN = new URLSearchParams(location.search).get("admin") || "";
+const $ = s => document.querySelector(s);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let token = store.get("regalos.token");
+if (!token) { token = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("regalos.token", token); }
+let myName = store.get("regalos.name") || "";
+let mine = new Set(JSON.parse(store.get("regalos.mine") || "[]"));
+const saveMine = () => store.set("regalos.mine", JSON.stringify([...mine]));
+
+let claims = {}, loaded = false, busy = new Set(), filter = "Todas", onlyFree = false, pending = null;
+const eur = n => n == null ? "Ver precio en la web" : n.toLocaleString("es-ES", { minimumFractionDigits: 2 }) + " €";
+function notice(t) { const n = $("#notice"); n.hidden = !t; n.textContent = t || ""; }
+
+const shops = ["Todas", ...new Set(ITEMS.map(i => i.shop))];
+function chips() {
+  const c = $("#chips"); c.textContent = "";
+  for (const s of shops) {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = s;
+    b.setAttribute("aria-pressed", String(filter === s)); b.onclick = () => { filter = s; chips(); render(); };
+    c.append(b);
+  }
+  const f = document.createElement("button"); f.className = "chip"; f.textContent = "Solo disponibles";
+  f.setAttribute("aria-pressed", String(onlyFree)); f.onclick = () => { onlyFree = !onlyFree; chips(); render(); };
+  c.append(f);
+}
+
+function render() {
+  const me = $("#me");
+  me.hidden = !myName; me.textContent = "";
+  if (myName) {
+    me.append("Estás como ", Object.assign(document.createElement("b"), { textContent: myName }), ". ");
+    const ch = document.createElement("button"); ch.className = "link"; ch.textContent = "Cambiar nombre";
+    ch.onclick = () => { myName = ""; store.set("regalos.name", ""); render(); }; me.append(ch);
+  }
+  const free = ITEMS.filter(i => !claims[i.id]).length;
+  const cnt = $("#count"); cnt.textContent = "";
+  cnt.append(Object.assign(document.createElement("b"), { textContent: free }), ` de ${ITEMS.length} prendas siguen disponibles`);
+  const g = $("#grid"); g.textContent = "";
+  const list = ITEMS.filter(i => (filter === "Todas" || i.shop === filter) && (!onlyFree || !claims[i.id]));
+  if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No queda ninguna prenda disponible con este filtro."; g.append(p); return; }
+  for (const it of list) {
+    const c = claims[it.id];
+    const card = document.createElement("article"); card.className = "card" + (c ? " taken" : "");
+    const img = document.createElement("img"); img.className = "photo"; img.src = `fotos/${it.id}.jpg`; img.alt = `Etiqueta de ${it.name}`; img.loading = "lazy";
+    card.append(img);
+    if (c) card.append(Object.assign(document.createElement("div"), { className: "stamp", textContent: "Comprado" }));
+    const body = document.createElement("div"); body.className = "body";
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.append(
+      Object.assign(document.createElement("span"), { className: "size", textContent: it.size, title: "Talla" }),
+      Object.assign(document.createElement("span"), { className: "ref", textContent: "Ref. " + it.ref }),
+      Object.assign(document.createElement("span"), { className: "price", textContent: eur(it.price) }));
+    const shopRow = document.createElement("div"); shopRow.className = "shoprow";
+    const a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Comprar en " + it.shop + " ↗"; shopRow.append(a);
+    const act = document.createElement("div"); act.className = "action";
+    if (c) {
+      const isMine = mine.has(it.id);
+      const st = document.createElement("div"); st.className = "status" + (isMine ? " mine" : "");
+      st.append(Object.assign(document.createElement("span"), { textContent: isMine ? "Lo compras tú" : "Lo compra " + (c.name || "otra persona") }));
+      if (isMine || ADMIN) {
+        const u = document.createElement("button"); u.className = "link"; u.textContent = "Deshacer";
+        u.disabled = busy.has(it.id); u.onclick = () => send("release", it.id); st.append(u);
+      }
+      act.append(st);
+    } else {
+      const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Lo compro yo";
+      btn.disabled = !API || !loaded || busy.has(it.id);
+      btn.onclick = () => askName(it); act.append(btn);
+    }
+    body.append(
+      Object.assign(document.createElement("div"), { className: "shop", textContent: it.shop }),
+      Object.assign(document.createElement("h2"), { className: "name", textContent: it.name }),
+      meta, shopRow, act);
+    card.append(body); g.append(card);
+  }
+}
+
+function askName(it) {
+  if (myName) { send("claim", it.id); return; }
+  pending = it; $("#dlgItem").textContent = it.name + " · " + it.shop;
+  $("#nameInput").value = ""; $("#dlg").hidden = false; $("#nameInput").focus();
+}
+$("#dlgCancel").onclick = () => { $("#dlg").hidden = true; pending = null; };
+$("#dlgForm").onsubmit = e => {
+  e.preventDefault();
+  const n = $("#nameInput").value.trim(); if (!n || !pending) return;
+  myName = n; store.set("regalos.name", n); $("#dlg").hidden = true;
+  const id = pending.id; pending = null; send("claim", id);
+};
+
+function applyClaims(c) {
+  claims = {};
+  for (const [k, v] of Object.entries(c || {})) if (v && typeof v.name === "string") claims[k] = { name: v.name, at: v.at };
+  for (const id of [...mine]) if (!claims[id]) mine.delete(id);
+  saveMine();
+}
+
+async function refresh() {
+  if (!API) return;
+  try {
+    const r = await fetch(API, { cache: "no-store" });
+    const d = await r.json();
+    applyClaims(d.claims); loaded = true;
+    if ($("#notice").dataset.kind === "net") { notice(""); $("#notice").dataset.kind = ""; }
+  } catch {
+    notice("No se puede cargar qué prendas están compradas. Comprueba la conexión; la página lo vuelve a intentar sola.");
+    $("#notice").dataset.kind = "net";
+  }
+  render();
+}
+
+async function send(action, id) {
+  busy.add(id); render();
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, id, name: myName, token, admin: ADMIN }) });
+    const d = await r.json();
+    if (d.ok && action === "claim") mine.add(id);
+    if (d.ok && action === "release") mine.delete(id);
+    applyClaims(d.claims);
+    if (!d.ok && d.error === "taken") notice("Otra persona acaba de coger esta prenda. Elige otra.");
+    else if (!d.ok) notice("No se ha podido guardar. Vuelve a intentarlo.");
+    else notice("");
+  } catch {
+    notice("No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo.");
+  } finally { busy.delete(id); render(); }
+}
+
+chips(); render();
+if (!API) notice("La lista todavía no está conectada: se puede ver, pero aún no se pueden marcar regalos.");
+else { refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); }); }
+</script>
+</body>
+</html>
